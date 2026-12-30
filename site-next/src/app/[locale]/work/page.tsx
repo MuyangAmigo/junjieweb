@@ -1,56 +1,53 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import SiteImage from "@/components/SiteImage";
-import { ArrowRightIcon } from "@/components/Icons";
+import { notFound } from "next/navigation";
+import ProjectCard from "@/components/ProjectCard";
 import { isValidLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { getLocalizedProjects } from "@/i18n/get-localized-data";
-import { notFound } from "next/navigation";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   const dict = await getDictionary(locale as Locale);
-  return { title: dict.work.projects };
+  return { title: dict.work.projects, description: dict.work.subtitle };
 }
 
-export default async function WorkPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function WorkPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
-  const dict = await getDictionary(locale as Locale);
-  const projects = await getLocalizedProjects(locale as Locale);
+
+  const [dict, projects] = await Promise.all([
+    getDictionary(locale as Locale),
+    getLocalizedProjects(locale as Locale),
+  ]);
 
   return (
-    <div className="max-w-[960px] mx-auto px-6 pt-2 pb-8 md:pt-6 md:pb-16">
-      <h1 className="display-heading text-3xl md:text-5xl text-[var(--text-primary)] text-center mb-12">{dict.work.projects}</h1>
+    <div className="page-container pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <header className="mb-10">
+        <h1 className="text-3xl font-semibold text-[var(--text-primary)] mb-2">
+          {dict.work.projects}
+        </h1>
+        <p className="text-sm text-[var(--text-secondary)]">
+          {dict.work.subtitle}
+        </p>
+      </header>
+
       <div className="space-y-8">
-        {projects.map((project) => (
-          <Link key={project.slug} href={`/${locale}/work/${project.slug}`} className="group block spatial-card p-2">
-            {project.heroImage && (
-              <div className="spatial-image aspect-[16/9]">
-                <SiteImage src={project.heroImage} alt={project.title} width={960} height={540} className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />
-              </div>
-            )}
-            <div className="p-6 md:p-8">
-              <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
-                <div className="md:flex-[5]">
-                  <h2 className="text-xl md:text-2xl font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-200 mb-2">{project.title}</h2>
-                  <p className="font-mono text-xs text-[var(--text-muted)]">{project.team} &middot; {project.period}</p>
-                </div>
-                <div className="md:flex-[7]">
-                  <p className="text-sm text-[var(--text-secondary)] leading-[1.7] mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.stats.slice(0, 3).map((stat) => (
-                      <span key={stat.label} className="px-2.5 py-1 rounded-[var(--radius-full)] text-xs font-mono bg-[rgba(14,165,233,0.05)] border border-[rgba(14,165,233,0.2)] text-[#7dd3fc]">{stat.value} {stat.label.toLowerCase()}</span>
-                    ))}
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)]">
-                    {dict.work.readCaseStudy}
-                    <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"><ArrowRightIcon size={14} /></span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Link>
+        {projects.map((project, i) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            href={`/${locale}/work/${project.slug}`}
+            variant="featured"
+            priority={i === 0}
+          />
         ))}
       </div>
     </div>

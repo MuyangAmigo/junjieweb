@@ -6,7 +6,7 @@ export const profile = {
   email: "junjieli0909@foxmail.com",
   github: "https://github.com/MuyangAmigo",
   linkedin: "https://www.linkedin.com/in/junjieli0909/",
-  bio: "Senior Product Manager at Microsoft with a computer science background from Northwestern University and engineering roots at Apple. From building scalable web services to leading flight booking platforms at Trip.com, I now shape AI developer tooling in CoreAI — turning complex AI capabilities into tools developers love.",
+  bio: "Senior Product Manager at Microsoft CoreAI, with an M.S. in Computer Science from Northwestern University and software engineering experience at Apple. Previously led flight booking platforms at Trip.com, and now builds AI developer tools in VS Code.",
   location: "Shanghai, China",
 };
 
@@ -16,20 +16,20 @@ export const experience = [
     logo: "M",
     roles: [
       {
-        title: "Senior Product Manager — CoreAI",
-        period: "Mar 2024 — Present",
+        title: "Senior Product Manager, CoreAI",
+        period: "Mar 2024 - Present",
         current: true,
         bullets: [
-          "Lead AI Toolkit product strategy, scaling MAU from 15K to 60K (300% growth in 6 months)",
-          "Delivered agent developer experiences and translated AI research into developer-friendly tools",
+          "Lead AI Toolkit product strategy, scaling monthly active users from 15K to 60K (300% growth in 6 months)",
+          "Shipped agent developer tools that bring AI research into VS Code workflows",
         ],
       },
       {
-        title: "Product Manager — Cloud & AI Developer Division",
-        period: "Sep 2020 — Mar 2024",
+        title: "Product Manager, Cloud & AI Developer Division",
+        period: "Sep 2020 - Mar 2024",
         current: false,
         bullets: [
-          "Drove developer toolchain strategy for Microsoft 365 platform, serving 20K+ monthly active developers",
+          "Drove developer toolchain strategy for the Microsoft 365 platform, serving 20K+ monthly active developers",
           "Led Teams Toolkit CLI tools, authentication SDKs, and cross-timezone feature delivery",
         ],
       },
@@ -40,12 +40,12 @@ export const experience = [
     logo: "T",
     roles: [
       {
-        title: "Product Manager — Flight Business Unit",
-        period: "Aug 2018 — Sep 2020",
+        title: "Product Manager, Flight Business Unit",
+        period: "Aug 2018 - Sep 2020",
         current: false,
         bullets: [
-          "Led flight booking platform serving 400M+ annual users, improving refund/exchange automation",
-          "Launched GDS ancillary services and supplier partner portal for 200+ airline partners",
+          "Led flight booking platform serving 400M+ annual users, improving refund and exchange automation",
+          "Launched GDS ancillary services and a supplier partner portal for 200+ airline partners",
         ],
       },
     ],
@@ -55,11 +55,11 @@ export const experience = [
     logo: "A",
     roles: [
       {
-        title: "Software Development Engineer — Online Store",
-        period: "Jun 2017 — Jun 2018",
+        title: "Software Development Engineer, Online Store",
+        period: "Jun 2017 - Jun 2018",
         current: false,
         bullets: [
-          "Contributed to Apple Online Store Checkout Redesign, optimizing API calls by 40%",
+          "Contributed to Apple Online Store Checkout Redesign, reducing API calls by 40%",
           "Built scalable web services in Scala with CI/CD pipelines",
         ],
       },
@@ -73,16 +73,16 @@ export const education = [
     location: "Evanston, IL",
     degree: "M.S. Computer Science",
     gpa: "3.86/4.00",
-    period: "2015 — 2016",
+    period: "2015 - 2016",
   },
   {
     school: "Nanjing University of Posts & Telecommunications",
     location: "Nanjing, China",
     degree: "B.E. Communication Engineering",
     gpa: "3.84/5.00",
-    period: "2011 — 2015",
-    dualDegree: "B.S. Electrical & Electronics Engineering — New York Institute of Technology (Dual Degree)",
-    publication: "\"Personal Access Control System Using Moving Object Detection and Face Recognition\" — IEEE Journal",
+    period: "2011 - 2015",
+    dualDegree: "B.S. Electrical & Electronics Engineering, New York Institute of Technology (Dual Degree)",
+    publication: "\"Personal Access Control System Using Moving Object Detection and Face Recognition\", IEEE Journal",
   },
 ];
 
@@ -132,7 +132,7 @@ export interface ExternalPost {
 
 export const externalPosts: ExternalPost[] = [
   {
-    title: "🚀 Foundry Toolkit for VS Code — July 2026 Update",
+    title: "Foundry Toolkit for VS Code - July 2026 Update",
     date: "2026-07-31",
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%F0%9F%9A%80-foundry-toolkit-for-vs-code-%E2%80%94-july-2026-update/4542786",
     source: "Microsoft Tech Community",
@@ -150,7 +150,7 @@ export const externalPosts: ExternalPost[] = [
     tag: "Feature",
   },
   {
-    title: "🖼️ Streamline Image Generation Workflow in Foundry Toolkit",
+    title: "Streamline Image Generation Workflow in Foundry Toolkit",
     date: "2026-04-30",
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%F0%9F%96%BC%EF%B8%8Fstreamline-image-generation-workflow-in-foundry-toolkit/4516055",
     source: "Microsoft Tech Community",
@@ -159,11 +159,11 @@ export const externalPosts: ExternalPost[] = [
     tag: "Feature",
   },
   {
-    title: "⚡ Foundry Toolkit for VS Code: A Deep Dive on GA",
+    title: "Foundry Toolkit for VS Code: A Deep Dive on GA",
     date: "2026-04-17",
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%E2%9A%A1foundry-toolkit-for-vs-code-a-deep-dive-on-ga/4509510",
     source: "Microsoft Tech Community",
-    subtitle: "End-to-end tour of the GA toolkit — models, agents, evals, and edge",
+    subtitle: "End-to-end tour of the GA toolkit: models, agents, evals, and edge",
     summary: "A deep dive into the GA release walks through exploring 100+ models, prototyping no-code agents, building production-ready agents with full debugging, running evaluations, and optimizing models for edge devices across AMD, NVIDIA, Intel, and Qualcomm hardware.",
     tag: "Tutorial",
   },
@@ -173,11 +173,11 @@ export const externalPosts: ExternalPost[] = [
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/microsoft-foundry-toolkit-for-vs-code-is-now-generally-available/4511831",
     source: "Microsoft Tech Community",
     subtitle: "AI Toolkit rebrands to Foundry Toolkit and reaches GA",
-    summary: "The Microsoft Foundry Toolkit for VS Code (formerly AI Toolkit) is now generally available. The GA release unifies the developer experience around a curated 100+ model playground, no-code/low-code agent builder, GitHub Copilot integration, advanced debugging, and edge-optimized Phi model deployment — all directly inside VS Code.",
+    summary: "The Microsoft Foundry Toolkit for VS Code (formerly AI Toolkit) is now generally available. The GA release unifies a 100+ model playground, no-code and low-code agent builder, GitHub Copilot integration, agent debugging, and edge-optimized Phi model deployment directly inside VS Code.",
     tag: "Announcement",
   },
   {
-    title: "🚀 AI Toolkit for VS Code — March 2026 Update",
+    title: "AI Toolkit for VS Code - March 2026 Update",
     date: "2026-03-16",
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%F0%9F%9A%80-ai-toolkit-for-vs-code-%E2%80%94-march-2026-update/4502517",
     source: "Microsoft Tech Community",
@@ -186,7 +186,7 @@ export const externalPosts: ExternalPost[] = [
     tag: "Release",
   },
   {
-    title: "🚀 AI Toolkit for VS Code — February 2026 Update",
+    title: "AI Toolkit for VS Code - February 2026 Update",
     date: "2026-02-13",
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%F0%9F%9A%80-ai-toolkit-for-vs-code-%E2%80%94-february-2026-update/4493673",
     source: "Microsoft Tech Community",
@@ -195,7 +195,7 @@ export const externalPosts: ExternalPost[] = [
     tag: "Release",
   },
   {
-    title: "🚀 AI Toolkit for VS Code: January 2026 Update",
+    title: "AI Toolkit for VS Code: January 2026 Update",
     date: "2026-01-13",
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/%F0%9F%9A%80-ai-toolkit-for-vs-code-january-2026-update/4485205",
     source: "Microsoft Tech Community",
@@ -227,7 +227,7 @@ export const externalPosts: ExternalPost[] = [
     url: "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/ai-toolkit-for-vs-code-july-update/4431548",
     source: "Microsoft Tech Community",
     subtitle: "Pay-as-you-go billing, 100+ model catalog, one-click deploy",
-    summary: "Version 0.16.0 introduces GitHub pay-as-you-go model billing for seamless scaling beyond free tier limits, stabilizes function calling and agent version management in Agent Builder, and adds a 100+ model catalog with one-click Azure AI Foundry deployment.",
+    summary: "Version 0.16.0 introduces GitHub pay-as-you-go model billing to scale beyond free tier limits, stabilizes function calling and agent version management in Agent Builder, and adds a 100+ model catalog with one-click Azure AI Foundry deployment.",
     tag: "Release",
   },
   {
@@ -492,11 +492,11 @@ export const projects: Project[] = [
     slug: "ai-toolkit",
     title: "AI Toolkit for VS Code",
     shortTitle: "AI Toolkit",
-    tagline: "Making AI agent development fast and delightful",
+    tagline: "Discover, build, debug, and deploy AI agents inside VS Code.",
     description:
-      "AI developers were forced to context-switch between dozens of model provider portals, separate testing tools, and manual deployment pipelines. AI Toolkit unified the entire workflow — discover, build, evaluate, and deploy — inside VS Code, reaching 1M+ installs and becoming the go-to extension for AI agent development.",
+      "AI developers had to switch between separate model provider portals, testing tools, and manual deployment pipelines. AI Toolkit unified discovery, building, evaluation, and deployment inside VS Code, reaching 1M+ installs.",
     team: "CoreAI",
-    period: "Mar 2024 — Present",
+    period: "Mar 2024 - Present",
     current: true,
     heroImage: "/images/ai-toolkit-hero-new.png",
     stats: [
@@ -511,31 +511,31 @@ export const projects: Project[] = [
     problemStatement: {
       title: "AI development is fragmented and slow",
       subtitle:
-        "Building production AI agents requires juggling multiple tools, platforms, and workflows. Developers waste hours context-switching between model providers, testing environments, and deployment pipelines.",
+        "Building production AI agents requires juggling multiple tools, platforms, and workflows. Developers lose hours switching between model providers, testing environments, and deployment pipelines.",
       areas: [
         {
-          icon: "\u{1F50D}",
+          icon: "search",
           title: "Model Discovery",
           description:
-            "Finding the right model means navigating dozens of separate provider portals, comparing specs across different formats, and manually testing each candidate.",
+            "Finding the right model means navigating separate provider portals, comparing specs across formats, and testing each candidate manually.",
         },
         {
-          icon: "\u26A1",
+          icon: "layers",
           title: "Tool Fragmentation",
           description:
-            "Developers context-switch between web UIs for prompting, separate IDEs for coding, terminal tools for deployment, and standalone dashboards for evaluation.",
+            "Developers switch between web UIs for prompting, separate IDEs for coding, terminal tools for deployment, and standalone dashboards for evaluation.",
         },
         {
-          icon: "\u{1F6E0}",
+          icon: "bug",
           title: "Agent Debugging",
           description:
-            "Multi-step agent workflows are opaque black boxes. When an agent fails, there's no way to set breakpoints, inspect intermediate states, or trace the execution flow.",
+            "Multi-step agent workflows are hard to inspect. When an agent fails, developers cannot set breakpoints, inspect intermediate state, or trace execution.",
         },
         {
-          icon: "\u{1F680}",
+          icon: "upload",
           title: "Deploy Friction",
           description:
-            "Moving from a working prototype to production requires manual configuration of infrastructure, separate CI/CD pipelines, and deep cloud platform expertise.",
+            "Moving from a prototype to production requires manual infrastructure setup, separate CI/CD pipelines, and cloud platform configuration.",
         },
       ],
     },
@@ -642,7 +642,7 @@ export const projects: Project[] = [
     features: [
       {
         badge: "Core",
-        icon: "\u{1F4CB}",
+        icon: "catalog",
         title: "Model Catalog",
         description:
           "Unified model discovery across Microsoft Foundry, GitHub, Hugging Face, ONNX, Ollama, OpenAI, Anthropic, Google, and NVIDIA NIM. Side-by-side comparison and one-click playground access.",
@@ -650,7 +650,7 @@ export const projects: Project[] = [
       },
       {
         badge: "AI",
-        icon: "\u{1F916}",
+        icon: "bot",
         title: "Agent Builder",
         description:
           'No-code visual interface for creating prompt agents. Natural language prompt engineering with "Inspire Me" generation, MCP tool integration, and structured output support.',
@@ -658,7 +658,7 @@ export const projects: Project[] = [
       },
       {
         badge: "Core",
-        icon: "\u{1F50E}",
+        icon: "terminal",
         title: "Agent Inspector",
         description:
           "Full F5 debugging for AI agents with breakpoints, real-time streaming visualization, multi-agent workflow graphs, and one-click code navigation.",
@@ -666,7 +666,7 @@ export const projects: Project[] = [
       },
       {
         badge: "Performance",
-        icon: "\u{1F4CA}",
+        icon: "chart",
         title: "Model Evaluation",
         description:
           'Batch evaluation with built-in metrics (F1, relevance, similarity, coherence) and custom evaluators. "Evaluation as Tests" for CI-style quality gates.',
@@ -674,7 +674,7 @@ export const projects: Project[] = [
       },
       {
         badge: "AI",
-        icon: "\u2699",
+        icon: "sliders",
         title: "Fine-Tuning",
         description:
           "Customize models with QLoRA on local GPU or cloud via Azure Container Apps. Supports Phi, Llama, Mistral, DeepSeek, and NPU-optimized variants for Copilot+ PCs.",
@@ -682,7 +682,7 @@ export const projects: Project[] = [
       },
       {
         badge: "UX",
-        icon: "\u{1F310}",
+        icon: "globe",
         title: "One-Click Deploy",
         description:
           "Deploy agents directly to Microsoft Foundry from VS Code. Built-in tracing and profiling for production monitoring across CPU, GPU, and NPU.",
@@ -763,7 +763,7 @@ export const projects: Project[] = [
         {
           title: "Full Lifecycle Coverage",
           description:
-            "From model discovery through fine-tuning, evaluation, debugging, and cloud deployment — the entire AI development lifecycle lives inside the editor developers already use.",
+            "From model discovery through fine-tuning, evaluation, debugging, and cloud deployment, the full AI development lifecycle runs inside VS Code.",
         },
       ],
     },
@@ -772,11 +772,11 @@ export const projects: Project[] = [
     slug: "m365-agents-toolkit",
     title: "Microsoft 365 Agents Toolkit",
     shortTitle: "M365 Agents Toolkit",
-    tagline: "The pro-code toolset for building AI agents across Microsoft 365",
+    tagline: "Pro-code tools for building and shipping AI agents across Microsoft 365.",
     description:
-      "Enterprise developers building for Microsoft 365 faced fragmented SDKs, complex auth configuration, and manual cloud provisioning for every new project. The Agents Toolkit streamlined the entire lifecycle — scaffold, debug, deploy, and publish — serving 20K+ monthly active developers across Teams, Copilot, and Outlook.",
+      "Enterprise developers building for Microsoft 365 faced separate SDKs, complex auth configuration, and manual cloud provisioning for every new project. The Agents Toolkit unified scaffolding, debugging, deployment, and publishing for 20K+ monthly active developers across Teams, Copilot, and Outlook.",
     team: "Cloud & AI",
-    period: "Sep 2020 — Mar 2024",
+    period: "Sep 2020 - Mar 2024",
     current: false,
     heroImage: "/images/agent-toolkit-hero.png",
     stats: [
@@ -791,28 +791,28 @@ export const projects: Project[] = [
     problemStatement: {
       title: "Building for M365 requires too much glue",
       subtitle:
-        "Professional developers building agents and apps for the Microsoft 365 ecosystem face a fragmented landscape of SDKs, auth configurations, cloud provisioning, and multi-surface deployment targets.",
+        "Professional developers building agents and apps for Microsoft 365 face separate SDKs, complex auth configuration, manual cloud provisioning, and multiple deployment targets.",
       areas: [
         {
-          icon: "\u{1F512}",
+          icon: "lock",
           title: "Auth Complexity",
           description:
             "Configuring Microsoft Entra ID for SSO across Teams, Outlook, and Copilot requires deep identity expertise. A single misconfiguration blocks the entire app.",
         },
         {
-          icon: "\u{1F9E9}",
+          icon: "blocks",
           title: "Surface Sprawl",
           description:
             "Agents must work across Copilot, Teams, Outlook, Office Add-ins, and external channels. Each surface has different manifest formats, APIs, and testing requirements.",
         },
         {
-          icon: "\u2601",
+          icon: "cloud",
           title: "Cloud Provisioning",
           description:
-            "Deploying an agent requires creating Azure Bot Service, Functions, storage accounts, and app registrations — manual steps that differ between dev, staging, and production.",
+            "Deploying an agent requires creating Azure Bot Service, Functions, storage accounts, and app registrations, with manual steps that differ across dev, staging, and production.",
         },
         {
-          icon: "\u{1F527}",
+          icon: "wrench",
           title: "Boilerplate Overhead",
           description:
             "Every new project starts from scratch: wiring SDKs, configuring manifests, setting up CI/CD pipelines, and implementing error handling patterns that are the same every time.",
@@ -922,15 +922,15 @@ export const projects: Project[] = [
     features: [
       {
         badge: "Core",
-        icon: "\u{1F4C1}",
+        icon: "folder",
         title: "40+ Project Templates",
         description:
-          "Declarative agents, custom engine agents, Teams bots, tabs, message extensions, Office Add-ins, and Copilot connectors — in TypeScript, JavaScript, Python, and C#.",
-        metric: "4 languages \u00D7 10+ scenarios",
+          "Declarative agents, custom engine agents, Teams bots, tabs, message extensions, Office Add-ins, and Copilot connectors in TypeScript, JavaScript, Python, and C#.",
+        metric: "4 languages across 10+ scenarios",
       },
       {
         badge: "AI",
-        icon: "\u{1F916}",
+        icon: "bot",
         title: "MCP Server Integration",
         description:
           "Connect Model Context Protocol servers to declarative agents as tool sources. Agents can call external APIs, databases, and services through a standardized tool interface.",
@@ -938,7 +938,7 @@ export const projects: Project[] = [
       },
       {
         badge: "UX",
-        icon: "\u{1F3AE}",
+        icon: "play",
         title: "Agents Playground",
         description:
           "Local testing environment for interactive bot debugging with hot reload and secure tunneling. Test agents without deploying to Azure or sideloading into Teams.",
@@ -946,7 +946,7 @@ export const projects: Project[] = [
       },
       {
         badge: "Infra",
-        icon: "\u2601",
+        icon: "cloud",
         title: "Azure Provisioning",
         description:
           "One-click creation of Azure Bot Service, Functions, storage accounts, and app registrations. Environment-specific configurations for dev, staging, and production.",
@@ -954,7 +954,7 @@ export const projects: Project[] = [
       },
       {
         badge: "Core",
-        icon: "\u{1F512}",
+        icon: "lock",
         title: "Simplified SSO Auth",
         description:
           "Zero-config Microsoft Entra ID integration for single sign-on across Teams, Outlook, and Copilot. Handles token exchange, consent flows, and multi-tenant scenarios.",
@@ -962,7 +962,7 @@ export const projects: Project[] = [
       },
       {
         badge: "Infra",
-        icon: "\u{1F504}",
+        icon: "repeat",
         title: "CI/CD Pipelines",
         description:
           "Generate GitHub Actions and Azure DevOps pipeline templates for automated builds, tests, and deployments. CLI (atk) enables headless execution for pipeline scripts.",
@@ -984,7 +984,7 @@ export const projects: Project[] = [
           label: "Shared Core",
           boxes: [
             { name: "fx-core", detail: "Business Logic" },
-            { name: "Spec Parser", detail: "OpenAPI \u2192 Extensions" },
+            { name: "Spec Parser", detail: "OpenAPI to Extensions" },
             { name: "MCP Server", detail: "Tool Integration" },
           ],
           connectorLabel: "Templates, SDK wiring, manifest generation",
@@ -1034,12 +1034,12 @@ export const projects: Project[] = [
         {
           title: "Multi-Surface Reach",
           description:
-            "A single agent can be published to Microsoft 365 Copilot, Teams, Outlook, Office Add-ins, and external channels like web, email, and SMS — all from one codebase and unified manifest.",
+            "A single agent can be published to Microsoft 365 Copilot, Teams, Outlook, Office Add-ins, and external channels like web, email, and SMS from one codebase and unified manifest.",
         },
         {
           title: "Pro-Code Positioning",
           description:
-            "Fills the gap between no-code (Agent Builder) and low-code (Copilot Studio) by giving professional developers full IDE integration, source control, and CI/CD — the only Microsoft tool to do so for M365 agents.",
+            "Fills the gap between no-code (Agent Builder) and low-code (Copilot Studio) by giving professional developers full IDE integration, source control, and CI/CD for M365 agents.",
         },
         {
           title: "5-Year Evolution",
