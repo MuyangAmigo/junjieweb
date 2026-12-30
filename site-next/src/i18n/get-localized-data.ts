@@ -4,20 +4,17 @@ import { profile, experience, education, skills, externalPosts, projects } from 
 // Lazy-load locale overlays
 async function loadDataOverlay(locale: Locale) {
   if (locale === "en") return null;
-  if (locale === "zh") return import("./data/zh");
-  return import("./data/ja");
+  return import("./data/zh");
 }
 
 async function loadPostOverlay(locale: Locale) {
   if (locale === "en") return null;
-  if (locale === "zh") return import("./posts/zh");
-  return import("./posts/ja");
+  return import("./posts/zh");
 }
 
 async function loadProjectOverlay(locale: Locale) {
   if (locale === "en") return null;
-  if (locale === "zh") return import("./projects/zh");
-  return import("./projects/ja");
+  return import("./projects/zh");
 }
 
 export async function getLocalizedProfile(locale: Locale) {

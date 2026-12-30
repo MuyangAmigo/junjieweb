@@ -1,51 +1,60 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { locales, type Locale } from "@/i18n/config";
+import { usePathname, useRouter } from "next/navigation";
+import type { Locale } from "@/i18n/config";
 
-const localeLabels: Record<Locale, string> = {
-  en: "EN",
-  zh: "\u4e2d",
-  ja: "\u65e5",
+const switchLabels: Record<Locale, string> = {
+  zh: "\u5207\u6362\u5230\u4e2d\u6587",
+  en: "Switch to English",
 };
 
-const localeNames: Record<Locale, string> = {
-  en: "English",
-  zh: "\u4e2d\u6587",
-  ja: "\u65e5\u672c\u8a9e",
-};
-
-export default function LanguageSwitcher({ currentLocale }: { currentLocale: string }) {
+export default function LanguageSwitcher({
+  currentLocale,
+}: {
+  currentLocale: string;
+}) {
   const pathname = usePathname();
-  const pathWithoutLocale = "/" + pathname.split("/").slice(2).join("/");
-  const cleanPath = pathWithoutLocale === "/" ? "" : pathWithoutLocale;
+  const router = useRouter();
+  const cleanPath = pathname.split("/").slice(2).join("/");
+  const target: Locale = currentLocale === "zh" ? "en" : "zh";
+  const href = `/${target}${cleanPath ? `/${cleanPath}` : ""}`;
+  const label = switchLabels[target];
+
+  const icon =
+    target === "en" ? (
+      <svg className="lang-toggle-icon" data-lang-icon="en" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4.5" />
+        <path d="M10.4 8.5H6.8v7h3.6M6.8 12h3M12.9 15.5v-7l4.3 7v-7" />
+      </svg>
+    ) : (
+      <svg className="lang-toggle-icon" data-lang-icon="zh" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="4.5" />
+        <rect x="6.8" y="9" width="10.4" height="5.4" rx="0.8" />
+        <path d="M12 6.5v11" />
+      </svg>
+    );
 
   return (
-    <div
-      className="flex items-center gap-0.5 p-0.5 rounded-[var(--radius-md)] bg-[var(--bg-surface)]"
-      role="group"
-      aria-label="Language"
+    <Link
+      href={href}
+      hrefLang={target}
+      lang={target}
+      aria-label={label}
+      title={label}
+      className="capsule-button lang-toggle"
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        const suffix = `${window.location.search}${window.location.hash}`;
+        if (suffix) {
+          event.preventDefault();
+          router.push(`${href}${suffix}`);
+        }
+      }}
     >
-      {locales.map((locale) => {
-        const active = locale === currentLocale;
-        return (
-          <Link
-            key={locale}
-            href={`/${locale}${cleanPath}`}
-            aria-current={active ? "true" : undefined}
-            aria-label={localeNames[locale]}
-            title={localeNames[locale]}
-            className={`px-2 py-1 rounded-[var(--radius-sm)] text-xs font-medium transition-colors duration-150 ${
-              active
-                ? "text-[var(--text-primary)] bg-[var(--bg)]"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            {localeLabels[locale]}
-          </Link>
-        );
-      })}
-    </div>
+      {icon}
+    </Link>
   );
 }

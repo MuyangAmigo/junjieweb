@@ -26,6 +26,7 @@ const dict: Dictionary = {
       "\u4e3a Teams\u3001Copilot \u548c Outlook \u667a\u80fd\u4f53\u63d0\u4f9b\u811a\u624b\u67b6\u3001\u8ba4\u8bc1\u3001\u672c\u5730\u8c03\u8bd5\u4e0e\u90e8\u7f72\u3002",
   },
   about: {
+    writing: "\u5199\u4f5c",
     title: "\u5173\u4e8e",
     introduction: "\u6982\u89c8",
     workExperience: "\u5de5\u4f5c\u7ecf\u5386",
@@ -74,6 +75,10 @@ const dict: Dictionary = {
     },
   },
   common: {
+    backToHome: "\u8fd4\u56de\u9996\u9875",
+    skipToContent: "\u8df3\u81f3\u6b63\u6587",
+    appearanceAndLanguage: "\u4e3b\u9898\u4e0e\u8bed\u8a00",
+    language: "\u8bed\u8a00",
     switchToLight: "\u5207\u6362\u5230\u6d45\u8272\u6a21\u5f0f",
     switchToDark: "\u5207\u6362\u5230\u6df1\u8272\u6a21\u5f0f",
     githubProfile: "GitHub \u4e3b\u9875",

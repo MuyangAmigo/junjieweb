@@ -19,22 +19,28 @@
   --accent-hover: #3bc9db;
   --accent-subtle: rgba(34, 184, 207, 0.12);
 
-  /* Neutral cool surfaces (no beige, no gradients) */
-  --bg: #0b0c0e;
-  --bg-card: #121418;
-  --bg-surface: #15181d;
-  --bg-hover: #1b1f26;
+  /* Warm neutral surfaces shared with the travel journal shell. */
+  --bg: oklch(22% 0.004 75);
+  --bg-card: oklch(24% 0.004 75);
+  --bg-surface: oklch(26% 0.004 75);
+  --bg-control: oklch(28% 0.004 75);
+  --bg-hover: oklch(28% 0.004 75);
   --bg-muted: rgba(255, 255, 255, 0.08);
-  --bg-header: rgba(11, 12, 14, 0.94);
+  --bg-header: color-mix(in srgb, var(--bg) 94%, transparent);
 
   /* High-contrast text (all >= 4.5:1 WCAG AA on --bg) */
-  --text-primary: #f0f2f5;
-  --text-secondary: #a1a8b3;
-  --text-muted: #7d8590;
+  --text-primary: #f5f5f5;
+  --text-secondary: #b7b7ba;
+  --text-muted: #a7a7ac;
 
   /* Minimal hairline borders */
-  --border: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(255, 255, 255, 0.2);
+
+  /* Floating control elevation (matched to travel journal) */
+  --shadow-control:
+    rgba(24, 23, 22, 0.2) 0px 2px 6px,
+    rgba(24, 23, 22, 0.42) 0px 4px 12px;
 
   /* Scrollbar */
   --scrollbar-thumb: rgba(255, 255, 255, 0.18);
@@ -52,19 +58,24 @@
   --accent-hover: #155e75;
   --accent-subtle: rgba(14, 116, 144, 0.1);
 
-  --bg: #ffffff;
-  --bg-card: #f6f7f9;
-  --bg-surface: #f6f7f9;
-  --bg-hover: #eceff3;
+  --bg: #faf9f5;
+  --bg-card: oklch(96% 0.006 75);
+  --bg-surface: oklch(98% 0.006 75);
+  --bg-control: oklch(100% 0 75);
+  --bg-hover: oklch(96% 0.006 75);
   --bg-muted: rgba(17, 19, 23, 0.06);
-  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-header: color-mix(in srgb, var(--bg) 94%, transparent);
 
-  --text-primary: #111317;
-  --text-secondary: #4b525c;
-  --text-muted: #636b76;
+  --text-primary: #222222;
+  --text-secondary: #6a6a6a;
+  --text-muted: #6a6a6a;
 
-  --border: rgba(17, 19, 23, 0.1);
-  --border-hover: rgba(17, 19, 23, 0.22);
+  --border: rgba(24, 23, 22, 0.06);
+  --border-hover: rgba(24, 23, 22, 0.22);
+
+  --shadow-control:
+    rgba(24, 23, 22, 0.04) 0px 2px 6px,
+    rgba(24, 23, 22, 0.1) 0px 4px 8px;
 
   --scrollbar-thumb: rgba(17, 19, 23, 0.2);
   --scrollbar-thumb-hover: rgba(17, 19, 23, 0.36);
@@ -155,6 +166,118 @@ p, li, dd {
   margin-right: auto;
   padding-left: 1.5rem;
   padding-right: 1.5rem;
+}
+
+.site-dock {
+  position: fixed;
+  right: max(1.5rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.site-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-control);
+  box-shadow: var(--shadow-control);
+  transition: box-shadow 180ms ease;
+}
+
+.site-controls-tray {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.site-controls-tray-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.site-controls-tray-inner > :last-child {
+  margin-right: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-controls-expandable .site-controls-tray {
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-columns 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease;
+  }
+
+  .site-controls-expandable:is(:hover, :has(:focus-visible)) .site-controls-tray {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+}
+
+.capsule-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.lang-toggle {
+  color: var(--text-primary);
+}
+
+.lang-toggle-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.capsule-button:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.capsule-button:active {
+  transform: scale(0.96);
+}
+
+.capsule-button:focus-visible {
+  outline-offset: -2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-control);
+  color: var(--text-primary);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* Media card with matched nested corners: 14px outer - 6px padding = 8px inner */
@@ -268,6 +391,11 @@ a, button, [role="button"], summary {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .capsule-button,
+  .site-controls-tray {
+    transition: none;
   }
 }
 

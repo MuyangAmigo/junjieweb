@@ -19,6 +19,7 @@ export const experience = [
         title: "Senior Product Manager, CoreAI",
         period: "Mar 2024 - Present",
         current: true,
+        projectSlugs: ["ai-toolkit"],
         bullets: [
           "Lead AI Toolkit product strategy, scaling monthly active users from 15K to 60K (300% growth in 6 months)",
           "Shipped agent developer tools that bring AI research into VS Code workflows",
@@ -28,6 +29,7 @@ export const experience = [
         title: "Product Manager, Cloud & AI Developer Division",
         period: "Sep 2020 - Mar 2024",
         current: false,
+        projectSlugs: ["m365-agents-toolkit"],
         bullets: [
           "Drove developer toolchain strategy for the Microsoft 365 platform, serving 20K+ monthly active developers",
           "Led Teams Toolkit CLI tools, authentication SDKs, and cross-timezone feature delivery",
@@ -43,6 +45,7 @@ export const experience = [
         title: "Product Manager, Flight Business Unit",
         period: "Aug 2018 - Sep 2020",
         current: false,
+        projectSlugs: [],
         bullets: [
           "Led flight booking platform serving 400M+ annual users, improving refund and exchange automation",
           "Launched GDS ancillary services and a supplier partner portal for 200+ airline partners",
@@ -58,6 +61,7 @@ export const experience = [
         title: "Software Development Engineer, Online Store",
         period: "Jun 2017 - Jun 2018",
         current: false,
+        projectSlugs: [],
         bullets: [
           "Contributed to Apple Online Store Checkout Redesign, reducing API calls by 40%",
           "Built scalable web services in Scala with CI/CD pipelines",

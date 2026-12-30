@@ -14,6 +14,14 @@
 
 A personal website with resume/portfolio and blog, built with Next.js and deployed on GitHub Pages.
 
+Each locale (`en`, `zh`) has one profile page with an overview, impact metrics,
+education, experience with linked project references, skills, and recent writing.
+Full project case studies and the writing archive remain separate pages with a
+back-to-home link. Old About and Work listing URLs redirect to the profile and
+experience section. A sticky bottom-right control defaults to the language toggle
+and expands on hover or focus to show the theme switch. Light and dark surfaces
+match the travel journal.
+
 **Live at <https://muyangamigo.github.io/junjieweb/>**
 
 ## Tech Stack
@@ -21,8 +29,8 @@ A personal website with resume/portfolio and blog, built with Next.js and deploy
 | Layer | Technology |
 |:------|:-----------|
 | Framework | Next.js 16, TypeScript, App Router, static export |
-| Styling | Tailwind CSS v4 with Fluent UI design tokens |
-| Fonts | Inter + JetBrains Mono |
+| Styling | Tailwind CSS v4 with semantic theme tokens |
+| Fonts | IBM Plex Sans + IBM Plex Mono |
 | Blog | External posts from Microsoft developer blogs |
 | Deployment | GitHub Pages, GitHub Actions CI/CD |
 | Media | `site-next/public/images`, served with the site |
@@ -31,7 +39,7 @@ A personal website with resume/portfolio and blog, built with Next.js and deploy
 
 ```
 site-next/              # Next.js personal site
-  src/app/              #   Pages: home, about, posts
+  src/app/              #   Profile, writing archive, project and post details
   src/components/       #   Header, Footer
   src/lib/              #   Resume data, external posts data
   content/posts/        #   Blog post markdown files
