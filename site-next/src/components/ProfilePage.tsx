@@ -41,7 +41,7 @@ export default async function ProfilePage({
   ];
 
   return (
-    <div className="page-container pt-10 pb-24 sm:pt-16 sm:pb-28">
+    <div className="page-container pt-10 pb-40 sm:pt-16">
       <a href="#intro" className="skip-link">{dict.common.skipToContent}</a>
       <div className="space-y-14 sm:space-y-16">
         {/* 1. Profile & Introduction + 2. Impact Metrics */}
@@ -244,10 +244,16 @@ export default async function ProfilePage({
 
         {/* 6. Writing */}
         <section id="writing" className="scroll-mt-24 pt-10 sm:pt-12 border-t border-[var(--border)]">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-2">
-            <h2 className="type-section text-[var(--text-primary)]">
-              {dict.about.writing}
-            </h2>
+          <h2 className="type-section text-[var(--text-primary)] mb-2">
+            {dict.about.writing}
+          </h2>
+          <p className="type-body text-[var(--text-secondary)] mb-5">{dict.posts.subtitle}</p>
+          <div className="divide-y divide-[var(--border)]">
+            {recentPosts.map((post) => (
+              <PostRow key={post.url} post={post} tagLabel={dict.posts.tags[post.tag]} showSummary layout="stacked" />
+            ))}
+          </div>
+          <div className="flex justify-end mt-2">
             <Link
               href={`/${locale}/posts`}
               className="inline-flex items-center min-h-11 type-action text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
@@ -255,12 +261,6 @@ export default async function ProfilePage({
               {dict.home.viewAllPosts}
               <span aria-hidden="true" className="ml-2">&rarr;</span>
             </Link>
-          </div>
-          <p className="type-body text-[var(--text-secondary)] mb-5">{dict.posts.subtitle}</p>
-          <div className="divide-y divide-[var(--border)]">
-            {recentPosts.map((post) => (
-              <PostRow key={post.url} post={post} tagLabel={dict.posts.tags[post.tag]} showSummary layout="stacked" />
-            ))}
           </div>
         </section>
       </div>
