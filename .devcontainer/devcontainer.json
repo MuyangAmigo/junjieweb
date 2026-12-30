@@ -1,0 +1,16 @@
+{
+  "name": "Junjieweb · Node.js 22",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "Next.js · /junjieweb/en", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.cwd": "${workspaceFolder}/site-next"
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh"
+}
