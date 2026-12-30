@@ -62,10 +62,10 @@ export default async function ProjectPage({
       {/* Header */}
       <header>
         <Link
-          href={`/${locale}/work`}
+          href={`/${locale}#experience`}
           className="inline-block text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 mb-6"
         >
-          {dict.work.allProjects}
+          {dict.about.workExperience}
         </Link>
 
         <h1 className="text-3xl font-semibold text-[var(--text-primary)] mb-2">

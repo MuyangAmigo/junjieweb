@@ -4,7 +4,6 @@ import type { Dictionary } from "./dictionaries/en";
 const dictionaries: Record<Locale, () => Promise<{ default: Dictionary }>> = {
   en: () => import("./dictionaries/en"),
   zh: () => import("./dictionaries/zh"),
-  ja: () => import("./dictionaries/ja"),
 };
 
 export async function getDictionary(locale: Locale): Promise<Dictionary> {

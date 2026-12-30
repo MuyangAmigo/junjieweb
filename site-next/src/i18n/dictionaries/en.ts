@@ -29,6 +29,7 @@ const dict = {
     workExperience: "Experience",
     education: "Education",
     technicalSkills: "Skills",
+    writing: "Writing",
     sendEmail: "Send email",
     gpa: "GPA",
   },
@@ -72,6 +73,10 @@ const dict = {
     },
   },
   common: {
+    backToHome: "Back to home",
+    skipToContent: "Skip to content",
+    appearanceAndLanguage: "Theme and language",
+    language: "Language",
     switchToLight: "Switch to light mode",
     switchToDark: "Switch to dark mode",
     githubProfile: "GitHub profile",

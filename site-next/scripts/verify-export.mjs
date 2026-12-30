@@ -111,7 +111,6 @@ const routes = [
   `${BASE}/`,
   `${BASE}/en`,
   `${BASE}/zh`,
-  `${BASE}/ja`,
   `${BASE}/en/about`,
   `${BASE}/en/posts`,
   `${BASE}/en/work`,
@@ -129,10 +128,12 @@ for (const r of routes) {
   console.log(`  ${ok ? "ok " : "FAIL"} ${res.status}  ${r}`);
 }
 
-const nf = await fetch(`${origin}${BASE}/definitely-not-a-page`);
-const nfOk = nf.status === 404;
-if (!nfOk) failures++;
-console.log(`  ${nfOk ? "ok " : "FAIL"} ${nf.status}  ${BASE}/definitely-not-a-page (expect 404)`);
+for (const missing of [`${BASE}/definitely-not-a-page`, `${BASE}/ja`]) {
+  const nf = await fetch(`${origin}${missing}`);
+  const nfOk = nf.status === 404;
+  if (!nfOk) failures++;
+  console.log(`  ${nfOk ? "ok " : "FAIL"} ${nf.status}  ${missing} (expect 404)`);
+}
 
 // The root must redirect into the default locale.
 const rootHtml = await (await fetch(`${origin}${BASE}/`)).text();
@@ -140,6 +141,76 @@ const refresh = /content="0; url=([^"]+)"/.exec(rootHtml)?.[1];
 const refreshOk = refresh === `${BASE}/en`;
 if (!refreshOk) failures++;
 console.log(`  ${refreshOk ? "ok " : "FAIL"} root meta refresh -> ${refresh}`);
+
+function check(ok, label) {
+  if (!ok) failures++;
+  console.log(`  ${ok ? "ok " : "FAIL"} ${label}`);
+}
+
+const expectedOrder = ["intro", "education", "experience", "skills", "writing"];
+
+for (const locale of ["en", "zh"]) {
+  const home = await (await fetch(`${origin}${BASE}/${locale}`)).text();
+  const header = /<header\b[\s\S]*?<\/header>/.exec(home)?.[0] ?? "";
+  const experience = /<section id="experience"[\s\S]*?<\/section>/.exec(home)?.[0] ?? "";
+  const writing = /<section id="writing"[\s\S]*?<\/section>/.exec(home)?.[0] ?? "";
+  const actualOrder = [...home.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+  const targetLocale = locale === "zh" ? "en" : "zh";
+  check(
+    actualOrder.join(",") === expectedOrder.join(","),
+    `${locale}: profile sections ordered ${expectedOrder.join(" -> ")}`
+  );
+  check(
+    !home.includes("<footer"),
+    `${locale}: footer removed`
+  );
+  check(
+    !home.includes("<aside"),
+    `${locale}: sidebar nav removed`
+  );
+  check(
+    !header &&
+      home.includes('class="site-dock"') &&
+      home.includes('class="site-controls site-controls-expandable"') &&
+      home.includes(`data-lang-icon="${targetLocale}"`) &&
+      !home.includes("<select"),
+    `${locale}: floating language-first control capsule without home header`
+  );
+  check(
+    ["ai-toolkit", "m365-agents-toolkit"].every((slug) =>
+      experience.includes(`href="${BASE}/${locale}/work/${slug}"`)
+    ) &&
+      (experience.match(/border-l-2/g) ?? []).length === 2 &&
+      (experience.match(/<a\b/g) ?? []).length === 2,
+    `${locale}: project titles link to case studies without extra read-case-study links`
+  );
+  check(
+    !writing.includes("<details") &&
+      (writing.match(/<time\b/g) ?? []).length === 3 &&
+      writing.includes(`href="${BASE}/${locale}/posts"`),
+    `${locale}: writing shows latest 3 articles and archive link without details toggle`
+  );
+
+  for (const [route, destination] of [
+    ["about", `${BASE}/${locale}`],
+    ["work", `${BASE}/${locale}#experience`],
+  ]) {
+    const html = await (await fetch(`${origin}${BASE}/${locale}/${route}`)).text();
+    check(
+      html.includes(`content="0; url=${destination}"`),
+      `${locale}: old ${route} URL redirects to profile`
+    );
+  }
+
+  const detail = await (await fetch(`${origin}${BASE}/${locale}/work/ai-toolkit`)).text();
+  const detailHeader = /<header\b[\s\S]*?<\/header>/.exec(detail)?.[0] ?? "";
+  check(
+    detailHeader.includes(`href="${BASE}/${locale}"`) &&
+      detail.includes(`href="${BASE}/${locale}#experience"`) &&
+      !detail.includes("<footer"),
+    `${locale}: case study links back to home and experience without footer`
+  );
+}
 
 server.close();
 console.log(`\nRESULT: ${broken.length === 0 && failures === 0 ? "PASS" : "FAIL"}`);

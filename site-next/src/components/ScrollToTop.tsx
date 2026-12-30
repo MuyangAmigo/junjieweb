@@ -15,14 +15,16 @@ export default function ScrollToTop({ label }: { label: string }) {
   if (!visible) return null;
 
   return (
-    <button
-      type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label={label}
-      title={label}
-      className="fixed bottom-6 right-6 z-40 icon-button bg-[var(--bg-surface)] border border-[var(--border)]"
-    >
-      <ChevronUpIcon size={16} />
-    </button>
+    <div className="site-controls">
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label={label}
+        title={label}
+        className="capsule-button"
+      >
+        <ChevronUpIcon size={18} />
+      </button>
+    </div>
   );
 }
