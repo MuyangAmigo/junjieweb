@@ -44,26 +44,26 @@ export default async function PostPage({
     <article className="page-container pt-10 pb-16 sm:pt-14 sm:pb-24">
       <Link
         href={`/${locale}/posts`}
-        className="inline-block text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 mb-6"
+        className="inline-block type-action text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 mb-6"
       >
         {dict.posts.allPosts}
       </Link>
 
       <header className="mb-10 pb-6 border-b border-[var(--border)]">
-        <h1 className="text-3xl font-semibold text-[var(--text-primary)] mb-3">
+        <h1 lang="en" className="type-h1 text-[var(--text-primary)] mb-3">
           {post.title}
         </h1>
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 font-mono text-xs text-[var(--text-muted)] tabular">
-          <time dateTime={date}>{date}</time>
-          <span>{post.readingTime}</span>
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[var(--text-muted)]">
+          <time dateTime={date} className="type-meta-mono">{date}</time>
+          <span className="type-meta-mono">{post.readingTime}</span>
           {post.categories.map((cat) => (
-            <span key={cat} className="text-[var(--text-secondary)]">
+            <span key={cat} className="type-meta text-[var(--text-secondary)]">
               {cat}
             </span>
           ))}
         </div>
         {post.tags.length > 0 && (
-          <p className="text-xs text-[var(--text-muted)] mt-3">
+          <p className="type-meta text-[var(--text-muted)] mt-3">
             {post.tags.join(", ")}
           </p>
         )}

@@ -87,23 +87,23 @@ export default function PostsArchive({ posts, dict }: PostsArchiveProps) {
             className="group block surface-block list-row p-5 sm:p-6"
           >
             <div className="flex items-center justify-between gap-4 mb-3">
-              <span className="inline-block px-2 py-0.5 rounded-[var(--radius-sm)] text-xs font-medium bg-[var(--accent-subtle)] text-[var(--accent)]">
+              <span className="inline-block px-2 py-0.5 rounded-[var(--radius-sm)] type-meta font-medium bg-[var(--accent-subtle)] text-[var(--accent)]">
                 {dict.latest}
               </span>
               <time
                 dateTime={formatDate(featured.date)}
-                className="font-mono text-xs text-[var(--text-muted)] tabular"
+                className="type-meta-mono text-[var(--text-muted)]"
               >
                 {formatDate(featured.date)}
               </time>
             </div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 mb-2">
+            <h2 className="type-entity text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150 mb-2">
               {cleanPostTitle(featured.title)}
             </h2>
-            <p className="text-sm text-[var(--text-secondary)] mb-3">
+            <p className="type-body text-[var(--text-secondary)] mb-3">
               {featured.summary}
             </p>
-            <div className="flex items-center gap-4 text-xs text-[var(--text-muted)]">
+            <div className="flex items-center gap-4 type-meta text-[var(--text-muted)]">
               <span>{getTagLabel(featured.tag)}</span>
               <span>{featured.source}</span>
             </div>
@@ -151,7 +151,7 @@ export default function PostsArchive({ posts, dict }: PostsArchiveProps) {
           })}
         </div>
 
-        <span className="font-mono text-xs text-[var(--text-muted)] tabular pt-1 shrink-0">
+        <span className="type-meta-mono text-[var(--text-muted)] pt-1 shrink-0">
           {visibleCount}
         </span>
       </div>
@@ -159,10 +159,10 @@ export default function PostsArchive({ posts, dict }: PostsArchiveProps) {
       {/* Empty state for invalid or unmatched URL filter */}
       {filteredPosts.length === 0 ? (
         <div className="py-12">
-          <p className="text-base font-medium text-[var(--text-primary)] mb-2">
+          <p className="type-role text-[var(--text-primary)] mb-2">
             {dict.noMatchingPosts}
           </p>
-          <p className="text-sm text-[var(--text-secondary)] mb-4">
+          <p className="type-body text-[var(--text-secondary)] mb-4">
             {dict.noMatchingDetail.replace("{tag}", activeTag)}
           </p>
           <button
@@ -176,7 +176,7 @@ export default function PostsArchive({ posts, dict }: PostsArchiveProps) {
       ) : (
         <div>
           {/* Column headers */}
-          <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_6.5rem_6.25rem] gap-x-4 py-2 text-xs font-medium text-[var(--text-muted)] border-b border-[var(--border)]">
+          <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_6.5rem_6.25rem] gap-x-4 py-2 type-meta font-medium text-[var(--text-muted)] border-b border-[var(--border)]">
             <span>{dict.tableTitle}</span>
             <span>{dict.tableTag}</span>
             <span className="text-right">{dict.tableDate}</span>

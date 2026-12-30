@@ -147,7 +147,7 @@ function check(ok, label) {
   console.log(`  ${ok ? "ok " : "FAIL"} ${label}`);
 }
 
-const expectedOrder = ["intro", "education", "experience", "skills", "writing"];
+const expectedOrder = ["intro", "experience", "education", "skills", "writing"];
 
 for (const locale of ["en", "zh"]) {
   const home = await (await fetch(`${origin}${BASE}/${locale}`)).text();
