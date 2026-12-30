@@ -1,9 +1,9 @@
 export const projectOverlays = [
   {
     // ai-toolkit
-    tagline: "让 AI 智能体开发快速且愉悦",
+    tagline: "在 VS Code 中完成 AI 智能体的发现、构建、调试与部署。",
     description:
-      "AI 开发者过去不得不在数十个模型提供商门户、独立的测试工具和手动部署流水线之间频繁切换。AI Toolkit 将整个工作流 -- 发现、构建、评估和部署 -- 统一到 VS Code 中，安装量突破 100 万，成为 AI 智能体开发的首选扩展。",
+      "AI 开发者过去需要在数十个模型提供商门户、独立测试工具和手动部署流水线之间来回切换。AI Toolkit 将发现、构建、评估和部署统一到 VS Code 中，安装量突破 100 万。",
     problemStatement: {
       title: "AI 开发碎片化且效率低下",
       subtitle:
@@ -172,16 +172,16 @@ export const projectOverlays = [
         {
           title: "全生命周期覆盖",
           description:
-            "从模型发现到微调、评估、调试和云部署 -- 整个 AI 开发生命周期都在开发者日常使用的编辑器中完成。",
+            "从模型发现到微调、评估、调试和云部署，整个 AI 开发生命周期都在 VS Code 中完成。",
         },
       ],
     },
   },
   {
     // m365-agents-toolkit
-    tagline: "用于在 Microsoft 365 中构建 AI 智能体的专业开发工具集",
+    tagline: "面向 Microsoft 365 的专业代码 AI 智能体开发工具集。",
     description:
-      "面向 Microsoft 365 构建的企业开发者面临着碎片化的 SDK、复杂的认证配置以及每个新项目的手动云端配置。Agents Toolkit 简化了整个生命周期 -- 脚手架、调试、部署和发布 -- 服务于 Teams、Copilot 和 Outlook 上超过 2 万名月活跃开发者。",
+      "面向 Microsoft 365 构建的企业开发者面临分散的 SDK、复杂的认证配置和手动云端配置。Agents Toolkit 统一了脚手架、调试、部署和发布流程，服务于 Teams、Copilot 和 Outlook 上超过 2 万名月活跃开发者。",
     problemStatement: {
       title: "为 M365 构建需要太多胶水代码",
       subtitle:
@@ -200,7 +200,7 @@ export const projectOverlays = [
         {
           title: "云端配置",
           description:
-            "部署智能体需要创建 Azure Bot Service、Functions、存储账户和应用注册 -- 在开发、预发布和生产环境之间各不相同的手动步骤。",
+            "部署智能体需要创建 Azure Bot Service、Functions、存储账户和应用注册，这些手动步骤在开发、预发布和生产环境之间各不相同。",
         },
         {
           title: "样板代码开销",
@@ -306,8 +306,8 @@ export const projectOverlays = [
       {
         title: "40+ 项目模板",
         description:
-          "声明式智能体、自定义引擎智能体、Teams Bot、选项卡、消息扩展、Office 加载项和 Copilot 连接器 -- 支持 TypeScript、JavaScript、Python 和 C#。",
-        metric: "4 种语言 x 10+ 场景",
+          "声明式智能体、自定义引擎智能体、Teams Bot、选项卡、消息扩展、Office 加载项和 Copilot 连接器，支持 TypeScript、JavaScript、Python 和 C#。",
+        metric: "4 种语言，10+ 场景",
       },
       {
         title: "MCP Server 集成",
@@ -345,12 +345,12 @@ export const projectOverlays = [
         {
           title: "多表面覆盖",
           description:
-            "单个智能体可以发布到 Microsoft 365 Copilot、Teams、Outlook、Office 加载项以及 Web、邮件和短信等外部渠道 -- 全部基于一个代码库和统一清单。",
+            "单个智能体可以发布到 Microsoft 365 Copilot、Teams、Outlook、Office 加载项以及 Web、邮件和短信等外部渠道，全部基于同一个代码库和统一清单。",
         },
         {
           title: "专业代码定位",
           description:
-            "填补了无代码（Agent Builder）和低代码（Copilot Studio）之间的空白，为专业开发者提供完整的 IDE 集成、源代码控制和 CI/CD -- 是微软唯一为 M365 智能体提供此类能力的工具。",
+            "填补无代码（Agent Builder）与低代码（Copilot Studio）之间的空白，为专业开发者提供完整的 IDE 集成、源代码控制和 CI/CD。",
         },
         {
           title: "五年演进",

@@ -1,9 +1,9 @@
 export const projectOverlays = [
   {
     // ai-toolkit
-    tagline: "AI エージェント開発を高速かつ快適に",
+    tagline: "VS Code 内で AI エージェントの発見・構築・デバッグ・デプロイを完結。",
     description:
-      "AI 開発者は、数十のモデルプロバイダーポータル、個別のテストツール、手動のデプロイパイプラインを行き来せざるを得ませんでした。AI Toolkit はワークフロー全体 -- 発見、構築、評価、デプロイ -- を VS Code 内に統合し、100 万以上のインストールを達成して AI エージェント開発の定番エクステンションとなりました。",
+      "AI 開発者は複数のモデルプロバイダーポータル、個別のテストツール、手動のデプロイパイプラインを行き来する必要がありました。AI Toolkit は発見、構築、評価、デプロイを VS Code 内に統合し、100 万以上のインストールに到達しました。",
     problemStatement: {
       title: "AI 開発は断片化しており、遅い",
       subtitle:
@@ -177,16 +177,16 @@ export const projectOverlays = [
         {
           title: "全ライフサイクルカバレッジ",
           description:
-            "モデル発見からファインチューニング、評価、デバッグ、クラウドデプロイまで -- AI 開発ライフサイクル全体が開発者が日常的に使うエディター内で完結。",
+            "モデル発見からファインチューニング、評価、デバッグ、クラウドデプロイまで、AI 開発ライフサイクル全体が VS Code 内で完結します。",
         },
       ],
     },
   },
   {
     // m365-agents-toolkit
-    tagline: "Microsoft 365 全体で AI エージェントを構築するプロコードツールセット",
+    tagline: "Microsoft 365 全体で AI エージェントを構築・出荷するプロコードツールセット。",
     description:
-      "Microsoft 365 向けに構築する企業開発者は、断片化された SDK、複雑な認証設定、プロジェクトごとの手動クラウドプロビジョニングに直面していました。Agents Toolkit はライフサイクル全体 -- スキャフォールド、デバッグ、デプロイ、公開 -- を効率化し、Teams、Copilot、Outlook で 2 万人以上の月間アクティブ開発者にサービスを提供しています。",
+      "Microsoft 365 向けの企業開発者は、分散した SDK、複雑な認証設定、手動クラウドプロビジョニングに直面していました。Agents Toolkit はスキャフォールド、デバッグ、デプロイ、公開を統合し、Teams、Copilot、Outlook で 2 万人以上の月間アクティブ開発者を支援しています。",
     problemStatement: {
       title: "M365 向けの構築にはグルーコードが多すぎる",
       subtitle:
@@ -311,8 +311,8 @@ export const projectOverlays = [
       {
         title: "40 以上のプロジェクトテンプレート",
         description:
-          "宣言型エージェント、カスタムエンジンエージェント、Teams Bot、タブ、メッセージ拡張機能、Office アドイン、Copilot コネクター -- TypeScript、JavaScript、Python、C# 対応。",
-        metric: "4 言語 x 10+ シナリオ",
+          "宣言型エージェント、カスタムエンジンエージェント、Teams Bot、タブ、メッセージ拡張機能、Office アドイン、Copilot コネクターを TypeScript、JavaScript、Python、C# で提供。",
+        metric: "4 言語、10+ シナリオ",
       },
       {
         title: "MCP Server 統合",
@@ -350,12 +350,12 @@ export const projectOverlays = [
         {
           title: "マルチサーフェス対応",
           description:
-            "単一のエージェントを Microsoft 365 Copilot、Teams、Outlook、Office アドイン、Web・メール・SMS などの外部チャネルに公開可能 -- すべて一つのコードベースと統一マニフェストから。",
+            "単一のエージェントを Microsoft 365 Copilot、Teams、Outlook、Office アドイン、Web・メール・SMS などの外部チャネルへ一つのコードベースと統一マニフェストから公開可能。",
         },
         {
           title: "プロコードポジショニング",
           description:
-            "ノーコード（Agent Builder）とローコード（Copilot Studio）の間のギャップを埋め、プロフェッショナル開発者に完全な IDE 統合、ソース管理、CI/CD を提供 -- M365 エージェント向けにこれを実現する唯一の Microsoft ツール。",
+            "ノーコード（Agent Builder）とローコード（Copilot Studio）の間を埋め、プロフェッショナル開発者に完全な IDE 統合、ソース管理、CI/CD を提供。",
         },
         {
           title: "5 年間の進化",

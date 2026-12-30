@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { siteOrigin, siteUrl, withBasePath } from "@/lib/base-path";
 import "./globals.css";
 
-const geist = Geist({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-sans",
 });
 
-const geistMono = Geist_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
 });
 
 export const metadata: Metadata = {
@@ -19,11 +21,11 @@ export const metadata: Metadata = {
   // metadata URLs, so those paths are prefixed explicitly via `withBasePath`.
   metadataBase: new URL(siteOrigin),
   title: {
-    default: "Junjie Li \u2014 Senior Product Manager at Microsoft",
+    default: "Junjie Li, Senior Product Manager at Microsoft",
     template: "%s | Junjie Li",
   },
   description:
-    "Senior Product Manager at Microsoft CoreAI. Building AI developer tools that reach 1M+ developers.",
+    "Senior Product Manager at Microsoft CoreAI. Building AI developer tools used by over 1M developers.",
   authors: [{ name: "Junjie Li" }],
   keywords: ["product manager", "Microsoft", "AI Toolkit", "developer tools", "VS Code", "CoreAI"],
   openGraph: {
@@ -31,21 +33,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Junjie Li",
-    title: "Junjie Li \u2014 Senior Product Manager at Microsoft",
-    description: "Building AI developer tools that reach 1M+ developers.",
+    title: "Junjie Li, Senior Product Manager at Microsoft",
+    description: "Building AI developer tools used by over 1M developers.",
     images: [
       {
         url: withBasePath("/images/ai-toolkit-hero-new.png"),
         width: 1920,
         height: 1280,
-        alt: "Junjie Li \u2014 AI Toolkit for VS Code",
+        alt: "AI Toolkit for VS Code",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Junjie Li \u2014 Senior Product Manager at Microsoft",
-    description: "Building AI developer tools that reach 1M+ developers.",
+    title: "Junjie Li, Senior Product Manager at Microsoft",
+    description: "Building AI developer tools used by over 1M developers.",
     images: [withBasePath("/images/ai-toolkit-hero-new.png")],
   },
 };
@@ -56,7 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${plexSans.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <script
@@ -65,9 +71,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${geist.variable} ${geistMono.variable} font-sans antialiased flex flex-col min-h-screen`}
-      >
+      <body className="font-sans antialiased flex flex-col min-h-screen">
         {children}
       </body>
     </html>

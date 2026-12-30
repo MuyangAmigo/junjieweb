@@ -15,10 +15,10 @@ A personal website (resume + blog) with a publishing pipeline from an Obsidian v
 ### Tech Stack
 
 - **Framework**: Next.js 16 with App Router, TypeScript, static export (`output: "export"`)
-- **Styling**: Tailwind CSS v4 with Spatial UI design tokens (cinema-dark surfaces, top-lit borders, inset shadows)
-- **Fonts**: Geist (body) + Geist Mono (labels, dates, metadata)
-- **Theme**: Dark by default (`#050506`), light mode toggle. Cyan accent (`#00b4d8`) used sparingly.
-- **Design**: Spatial UI — Bento/Passepartout cards, spring-like CSS animations, breathing gradient orb, 40px blueprint dot-matrix background
+- **Styling**: Tailwind CSS v4 with flat neutral CSS custom properties (no gradients, glows, or grid backgrounds)
+- **Fonts**: IBM Plex Sans (body/headings) + IBM Plex Mono (dates, numbers, metadata)
+- **Theme**: Dark by default (`#0b0c0e`), light mode (`#ffffff`) toggle. Single semantic accent (`#22b8cf` dark / `#0e7490` light) for links, focus rings, and selected states.
+- **Design**: Uniform `840px` container width across all pages, strict 4-size type scale (`12px`/`14px`/`16px`/`30px`), matched nested corners (`14px` outer - `6px` padding = `8px` inner), tabular numbers, bespoke 1.5px SVG icons, and URL-persisted post filters (`?tag=`).
 - **i18n**: 3 locales (en, zh, ja) with locale-prefixed routes (`/en/about`, `/zh/work`). Overlay translation architecture.
 - **Blog**: External posts from Microsoft developer blogs, linked via `externalPosts` in `data.ts`, with translated titles/summaries per locale
 
@@ -28,11 +28,11 @@ All pages are under `[locale]/` prefix (en, zh, ja). Root `/` redirects to `/en`
 
 | Page | Path | Description |
 |------|------|-------------|
-| Home | `/[locale]` | Hero heading, "Currently building" pill, Impact Strip (1M+/130K/2), compact work cards (2-col), latest 3 posts |
-| About | `/[locale]/about` | Sidebar TOC + avatar (desktop), experience timeline, education, skills tags |
-| Work | `/[locale]/work` | Project listing with spatial-card hero images (Passepartout effect) |
-| Work Detail | `/[locale]/work/[slug]` | 7-section case study: problem, personas, journey, stories, features, architecture |
-| Posts | `/[locale]/posts` | Featured post hero, at-a-glance table, year-grouped cards (current 1-col, older 3-col) |
+| Home | `/[locale]` | Left-aligned hero, 3-column metrics strip (`1M+`/`130K`/`2`), 2-column project cards with hero screenshots, latest 3 posts |
+| About | `/[locale]/about` | Sticky sidebar TOC + portrait (desktop), company-grouped experience timeline, education, skills table |
+| Work | `/[locale]/work` | Project listing with full-width `ProjectCard` hero screenshots |
+| Work Detail | `/[locale]/work/[slug]` | Case study: overview, metrics, problem, users, numbered workflow, user stories, features, architecture |
+| Posts | `/[locale]/posts` | Featured latest post, URL-synced tag filter (`?tag=`), year-grouped full-row clickable `PostRow` list |
 | Post Detail | `/[locale]/posts/[slug]` | Markdown article (English content, translated chrome) |
 
 ### GitHub & Deployment
@@ -157,35 +157,39 @@ Note: `publish.sh` (or `obsidian-to-hugo.py`) must run first to generate posts i
 site-next/
   src/
     app/
-      layout.tsx              # Root layout (Geist fonts, globals, html shell)
-      globals.css             # Spatial UI tokens, animations, card classes, prose styles
+      layout.tsx              # Root layout (IBM Plex Sans/Mono fonts, globals, html shell)
+      globals.css             # Flat neutral tokens, 840px container, scrollbar, prose styles
       page.tsx                # Root redirect → /en
       [locale]/
         layout.tsx            # Locale layout (Header, Footer, SetLang, ScrollToTop)
-        page.tsx              # Home page (hero, impact strip, work cards, latest posts)
-        about/page.tsx        # Resume (sidebar TOC, experience, education, skills)
-        work/page.tsx         # Project listing (spatial-card with hero images)
-        work/[slug]/page.tsx  # Project detail (7-section case study)
-        posts/page.tsx        # Blog listing (featured + at-a-glance + year grid)
+        page.tsx              # Home page (hero, metrics, work cards, recent posts)
+        about/page.tsx        # Resume (sidebar TOC, grouped experience, education, skills)
+        work/page.tsx         # Project listing (ProjectCard with hero images)
+        work/[slug]/page.tsx  # Project detail (case study)
+        posts/page.tsx        # Blog listing (PostsArchive with URL tag filter)
         posts/[slug]/page.tsx # Individual post (markdown, English content)
     components/
-      Header.tsx              # Centered pill nav, icons, language switcher, theme toggle
-      Footer.tsx              # Footer with social icon buttons
-      Icons.tsx               # Shared SVG icons (GitHub, LinkedIn, Email, ArrowRight)
-      ScrollToTop.tsx         # Scroll-to-top button (slide-up entrance)
+      Header.tsx              # Sticky 840px top bar with nav, language switcher, theme toggle
+      Footer.tsx              # Minimal footer with copyright and social logo links
+      Icons.tsx               # Bespoke 1.5px geometric SVG icon set and brand logos
+      PostRow.tsx             # Shared full-row clickable post item (Home + Posts)
+      PostsArchive.tsx        # Client post archive with URL-synced ?tag= filter
+      ProjectCard.tsx         # Shared clickable project card with matched nested corners
+      ScrollToTop.tsx         # Quiet back-to-top button
       SetLang.tsx             # Client component: sets <html lang> per locale
-      LanguageSwitcher.tsx    # EN/中/日 pill selector
-      CountUp.tsx             # IntersectionObserver number counter animation
+      LanguageSwitcher.tsx    # EN/中/日 segmented selector
+      ThemeToggle.tsx         # Instant light/dark switcher (CSS-driven icons, no flash)
     i18n/
       config.ts               # Locale types, validation, defaultLocale
       get-dictionary.ts       # Loads UI string dictionaries per locale
       get-localized-data.ts   # Overlay merger for data translations
-      dictionaries/{en,zh,ja}.ts  # ~50 UI strings per locale
+      dictionaries/{en,zh,ja}.ts  # UI strings per locale
       data/{en,zh,ja}.ts      # Profile, experience, education, skills translations
-      posts/{en,zh,ja}.ts     # 26 post title/subtitle/summary translations
-      projects/{en,zh,ja}.ts  # 2 project case study translations (all 7 sections)
+      posts/{en,zh,ja}.ts     # External post title/subtitle/summary translations
+      projects/{en,zh,ja}.ts  # 2 project case study translations
     lib/
       data.ts                 # Base data: profile, experience, education, skills, posts, projects
+      format.ts               # Consistent YYYY-MM-DD date formatting and title sanitization
       posts.ts                # Markdown post reader (gray-matter + remark, legacy)
   content/posts/              # Legacy blog post markdown files (18 posts)
   next.config.ts              # Static export for GitHub Pages
