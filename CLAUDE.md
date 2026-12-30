@@ -16,7 +16,7 @@ A personal website (resume + blog) with a publishing pipeline from an Obsidian v
 
 - **Framework**: Next.js 16 with App Router, TypeScript, static export (`output: "export"`)
 - **Styling**: Tailwind CSS v4 with flat neutral CSS custom properties (no gradients, glows, or grid backgrounds)
-- **Fonts**: IBM Plex Sans (body/headings) + IBM Plex Mono (dates, numbers, metadata)
+- **Fonts**: Geist (headings, body, metrics, UI) + Geist Mono (dates, GPA/numerical metadata, code)
 - **Theme**: Dark by default (`#0b0c0e`), light mode (`#ffffff`) toggle. Single semantic accent (`#22b8cf` dark / `#0e7490` light) for links, focus rings, and selected states.
 - **Design**: Uniform `840px` container width across all pages, strict 4-size type scale (`12px`/`14px`/`16px`/`30px`), matched nested corners (`14px` outer - `6px` padding = `8px` inner), tabular numbers, bespoke 1.5px SVG icons, and URL-persisted post filters (`?tag=`).
 - **i18n**: 3 locales (en, zh, ja) with locale-prefixed routes (`/en/about`, `/zh/work`). Overlay translation architecture.
@@ -157,7 +157,7 @@ Note: `publish.sh` (or `obsidian-to-hugo.py`) must run first to generate posts i
 site-next/
   src/
     app/
-      layout.tsx              # Root layout (IBM Plex Sans/Mono fonts, globals, html shell)
+      layout.tsx              # Root layout (Geist / Geist Mono fonts, globals, html shell)
       globals.css             # Flat neutral tokens, 840px container, scrollbar, prose styles
       page.tsx                # Root redirect → /en
       [locale]/

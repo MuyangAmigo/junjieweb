@@ -23,7 +23,7 @@ export default function Header({ locale, dict }: HeaderProps) {
       <div className="page-container flex items-center py-4">
         <Link
           href={`/${locale}`}
-          className="inline-flex items-center gap-2 min-h-11 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          className="inline-flex items-center gap-2 min-h-11 type-action text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path d="M19 12H5m6-6-6 6 6 6" />

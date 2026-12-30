@@ -24,6 +24,7 @@ export const experience = [
           "Lead AI Toolkit product strategy, scaling monthly active users from 15K to 60K (300% growth in 6 months)",
           "Shipped agent developer tools that bring AI research into VS Code workflows",
         ],
+        highlights: ["300% growth in 6 months"],
       },
       {
         title: "Product Manager, Cloud & AI Developer Division",
@@ -34,6 +35,7 @@ export const experience = [
           "Drove developer toolchain strategy for the Microsoft 365 platform, serving 20K+ monthly active developers",
           "Led Teams Toolkit CLI tools, authentication SDKs, and cross-timezone feature delivery",
         ],
+        highlights: ["20K+ monthly active developers"],
       },
     ],
   },
@@ -50,6 +52,7 @@ export const experience = [
           "Led flight booking platform serving 400M+ annual users, improving refund and exchange automation",
           "Launched GDS ancillary services and a supplier partner portal for 200+ airline partners",
         ],
+        highlights: ["400M+ annual users", "200+ airline partners"],
       },
     ],
   },
@@ -66,6 +69,7 @@ export const experience = [
           "Contributed to Apple Online Store Checkout Redesign, reducing API calls by 40%",
           "Built scalable web services in Scala with CI/CD pipelines",
         ],
+        highlights: ["reducing API calls by 40%"],
       },
     ],
   },
@@ -465,6 +469,7 @@ export interface Project {
   shortTitle: string;
   tagline: string;
   description: string;
+  descriptionHighlights?: string[];
   team: string;
   period: string;
   current: boolean;
@@ -499,6 +504,7 @@ export const projects: Project[] = [
     tagline: "Discover, build, debug, and deploy AI agents inside VS Code.",
     description:
       "AI developers had to switch between separate model provider portals, testing tools, and manual deployment pipelines. AI Toolkit unified discovery, building, evaluation, and deployment inside VS Code, reaching 1M+ installs.",
+    descriptionHighlights: ["1M+ installs"],
     team: "CoreAI",
     period: "Mar 2024 - Present",
     current: true,

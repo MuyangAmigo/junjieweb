@@ -4,6 +4,7 @@ export const projectOverlays = [
     tagline: "在 VS Code 中完成 AI 智能体的发现、构建、调试与部署。",
     description:
       "AI 开发者过去需要在数十个模型提供商门户、独立测试工具和手动部署流水线之间来回切换。AI Toolkit 将发现、构建、评估和部署统一到 VS Code 中，安装量突破 100 万。",
+    descriptionHighlights: ["安装量突破 100 万"],
     problemStatement: {
       title: "AI 开发碎片化且效率低下",
       subtitle:

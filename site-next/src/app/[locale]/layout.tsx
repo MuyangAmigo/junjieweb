@@ -26,7 +26,7 @@ export default async function LocaleLayout({
     <>
       <SetLang locale={locale} />
       <Header locale={locale} dict={dict} />
-      <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-24">{children}</main>
+      <main id="main-content" lang={locale} tabIndex={-1} className="flex-1 scroll-mt-24">{children}</main>
       <div className="site-dock">
         <ScrollToTop label={dict.common.scrollToTop} />
         <SiteControls locale={locale} dict={dict} />

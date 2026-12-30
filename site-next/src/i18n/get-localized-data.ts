@@ -74,6 +74,8 @@ export async function getLocalizedProjects(locale: Locale) {
       ...project,
       tagline: po.tagline ?? project.tagline,
       description: po.description ?? project.description,
+      descriptionHighlights:
+        "descriptionHighlights" in po ? po.descriptionHighlights : project.descriptionHighlights,
       problemStatement: {
         ...project.problemStatement,
         title: po.problemStatement?.title ?? project.problemStatement.title,

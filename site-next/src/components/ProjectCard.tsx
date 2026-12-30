@@ -38,35 +38,35 @@ export default function ProjectCard({
       <div className={`flex-1 flex flex-col ${variant === "featured" ? "p-4 sm:p-5" : "p-4"}`}>
         {variant === "featured" ? (
           <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4 mb-2">
-            <h3 className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
+            <h3 lang="en" className="type-project-title text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
               {project.title}
             </h3>
-            <span className="font-mono text-xs text-[var(--text-muted)] tabular shrink-0">
+            <span className="type-meta-mono text-[var(--text-muted)] shrink-0">
               {project.period}
             </span>
           </div>
         ) : (
           <div className="mb-2">
-            <h3 className="text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
+            <h3 lang="en" className="type-project-title text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
               {project.title}
             </h3>
-            <p className="font-mono text-xs text-[var(--text-muted)] tabular mt-0.5">
+            <p className="type-meta-mono text-[var(--text-muted)] mt-0.5">
               {project.period}
             </p>
           </div>
         )}
 
-        <p className="text-sm text-[var(--text-secondary)] mb-4 flex-1">
+        <p className="type-body text-[var(--text-secondary)] mb-4 flex-1">
           {text}
         </p>
 
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-3 border-t border-[var(--border)]">
           {visibleStats.map((stat) => (
             <div key={stat.label} className="flex items-baseline gap-1.5">
-              <span className="font-mono text-sm font-semibold text-[var(--text-primary)] tabular">
+              <span className="text-sm font-semibold text-[var(--text-primary)] tabular">
                 {stat.value}
               </span>
-              <span className="text-xs text-[var(--text-muted)]">
+              <span className="type-meta text-[var(--text-muted)]">
                 {stat.label}
               </span>
             </div>

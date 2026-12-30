@@ -63,21 +63,21 @@ export default async function ProjectPage({
       <header>
         <Link
           href={`/${locale}#experience`}
-          className="inline-block text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 mb-6"
+          className="inline-block type-action text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150 mb-6"
         >
           {dict.about.workExperience}
         </Link>
 
-        <h1 className="text-3xl font-semibold text-[var(--text-primary)] mb-2">
+        <h1 lang="en" className="type-h1 text-[var(--text-primary)] mb-2.5">
           {project.title}
         </h1>
 
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs text-[var(--text-muted)] tabular mb-4">
-          <span>{project.team}</span>
-          <span>{project.period}</span>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[var(--text-muted)] mb-4">
+          <span className="type-meta">{project.team}</span>
+          <span className="type-meta-mono">{project.period}</span>
         </div>
 
-        <p className="text-base text-[var(--text-secondary)] max-w-[62ch] mb-6">
+        <p className="type-intro text-[var(--text-secondary)] max-w-[62ch] mb-6">
           {project.tagline}
         </p>
 
@@ -126,14 +126,14 @@ export default async function ProjectPage({
       {/* Key metrics */}
       <section
         aria-label="Project metrics"
-        className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-6 border-y border-[var(--border)]"
+        className="grid grid-cols-2 sm:grid-cols-4 gap-6 py-7 border-y border-[var(--border)]"
       >
         {project.stats.map((stat) => (
           <div key={stat.label}>
-            <div className="font-mono text-3xl font-semibold text-[var(--text-primary)] tabular">
+            <div className="type-metric text-[var(--text-primary)]">
               {stat.value}
             </div>
-            <div className="text-xs text-[var(--text-muted)] mt-1">
+            <div className="type-metric-label text-[var(--text-muted)] mt-1.5">
               {stat.label}
             </div>
           </div>
@@ -142,13 +142,13 @@ export default async function ProjectPage({
 
       {/* Problem */}
       <section>
-        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-2">
+        <h2 className="type-section text-[var(--text-primary)] mb-3">
           {dict.work.problemStatement}
         </h2>
-        <p className="text-base font-medium text-[var(--text-primary)] mb-2">
+        <p className="type-role text-[var(--text-primary)] mb-2">
           {project.problemStatement.title}
         </p>
-        <p className="text-sm text-[var(--text-secondary)] max-w-[65ch] mb-6">
+        <p className="type-body text-[var(--text-secondary)] max-w-[65ch] mb-6">
           {project.problemStatement.subtitle}
         </p>
         <div className="grid sm:grid-cols-2 gap-4">
@@ -157,10 +157,10 @@ export default async function ProjectPage({
               <div className="text-[var(--text-secondary)] mb-3">
                 <CaseStudyIcon name={area.icon} size={18} />
               </div>
-              <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1.5">
+              <h3 className="type-project-title text-[var(--text-primary)] mb-1.5">
                 {area.title}
               </h3>
-              <p className="text-sm text-[var(--text-secondary)]">
+              <p className="type-body text-[var(--text-secondary)]">
                 {area.description}
               </p>
             </div>
@@ -170,24 +170,24 @@ export default async function ProjectPage({
 
       {/* Users */}
       <section className="pt-10 border-t border-[var(--border)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-6">
+        <h2 className="type-section text-[var(--text-primary)] mb-6">
           {dict.work.userPersonas}
         </h2>
         <div className="space-y-4">
           {project.personas.map((persona: Persona) => (
             <div key={persona.title} className="surface-block p-5">
               <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                <h3 className="type-project-title text-[var(--text-primary)]">
                   {persona.title}
                 </h3>
-                <span className="text-xs text-[var(--text-muted)]">
+                <span className="type-meta text-[var(--text-muted)]">
                   {personaLabels[persona.type]}
                 </span>
               </div>
-              <p className="text-sm text-[var(--text-secondary)] mb-3">
+              <p className="type-body text-[var(--text-secondary)] mb-3">
                 {persona.description}
               </p>
-              <ul className="list-disc pl-4 space-y-1 text-sm text-[var(--text-secondary)] marker:text-[var(--text-muted)]">
+              <ul className="list-disc pl-4 space-y-1.5 type-body text-[var(--text-secondary)] marker:text-[var(--text-muted)]">
                 {persona.goals.map((goal: string) => (
                   <li key={goal}>{goal}</li>
                 ))}
@@ -199,10 +199,10 @@ export default async function ProjectPage({
 
       {/* Workflow (real sequential steps) */}
       <section className="pt-10 border-t border-[var(--border)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-2">
+        <h2 className="type-section text-[var(--text-primary)] mb-2">
           {dict.work.userJourney}
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] mb-6">
+        <p className="type-body text-[var(--text-secondary)] mb-6">
           {project.journey.title}
         </p>
         <ol className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
@@ -215,13 +215,13 @@ export default async function ProjectPage({
                 {step.step}
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1">
+                <h3 className="type-project-title text-[var(--text-primary)] mb-1">
                   {step.title}
                 </h3>
-                <p className="text-sm text-[var(--text-secondary)]">
+                <p className="type-body text-[var(--text-secondary)]">
                   {step.description}
                 </p>
-                <p className="text-xs text-[var(--text-muted)] mt-2">
+                <p className="type-meta text-[var(--text-muted)] mt-2">
                   {dict.work.challenge}: {step.painPoint}
                 </p>
               </div>
@@ -232,19 +232,19 @@ export default async function ProjectPage({
 
       {/* User stories */}
       <section className="pt-10 border-t border-[var(--border)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-4">
+        <h2 className="type-section text-[var(--text-primary)] mb-4">
           {dict.work.userStories}
         </h2>
         <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
           {project.userStories.map((story: UserStory, i: number) => (
             <div key={i} className="py-4">
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="type-meta text-[var(--text-muted)]">
                 As {story.as}
               </p>
-              <p className="text-sm font-medium text-[var(--text-primary)] mt-1">
+              <p className="type-role text-[var(--text-primary)] mt-1">
                 I want to {story.want}
               </p>
-              <p className="text-sm text-[var(--text-secondary)] mt-0.5">
+              <p className="type-body text-[var(--text-secondary)] mt-0.5">
                 So that {story.soThat}
               </p>
             </div>
@@ -254,7 +254,7 @@ export default async function ProjectPage({
 
       {/* Features */}
       <section className="pt-10 border-t border-[var(--border)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-6">
+        <h2 className="type-section text-[var(--text-primary)] mb-6">
           {dict.work.features}
         </h2>
         <div className="grid sm:grid-cols-2 gap-4">
@@ -264,17 +264,17 @@ export default async function ProjectPage({
                 <span className="text-[var(--text-secondary)]">
                   <CaseStudyIcon name={feature.icon} size={18} />
                 </span>
-                <span className="text-xs text-[var(--text-muted)]">
+                <span className="type-meta text-[var(--text-muted)]">
                   {feature.badge}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1.5">
+              <h3 className="type-project-title text-[var(--text-primary)] mb-1.5">
                 {feature.title}
               </h3>
-              <p className="text-sm text-[var(--text-secondary)] mb-3 flex-1">
+              <p className="type-body text-[var(--text-secondary)] mb-3 flex-1">
                 {feature.description}
               </p>
-              <p className="font-mono text-xs text-[var(--text-muted)] tabular">
+              <p className="type-meta text-[var(--text-muted)] tabular">
                 {feature.metric}
               </p>
             </div>
@@ -284,7 +284,7 @@ export default async function ProjectPage({
 
       {/* Architecture */}
       <section className="pt-10 border-t border-[var(--border)]">
-        <h2 className="text-base font-semibold text-[var(--text-primary)] mb-6">
+        <h2 className="type-section text-[var(--text-primary)] mb-6">
           {dict.work.technicalArchitecture}
         </h2>
 
@@ -292,7 +292,7 @@ export default async function ProjectPage({
           <div className="space-y-4">
             {project.architecture.layers.map((layer: ArchitectureLayer, i: number) => (
               <div key={layer.label}>
-                <div className="text-xs font-medium text-[var(--text-muted)] mb-2">
+                <div className="type-meta font-medium text-[var(--text-muted)] mb-2">
                   {layer.label}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -304,23 +304,23 @@ export default async function ProjectPage({
                       <div className="text-sm font-medium text-[var(--text-primary)]">
                         {box.name}
                       </div>
-                      <div className="text-xs text-[var(--text-muted)]">
+                      <div className="type-meta text-[var(--text-muted)]">
                         {box.detail}
                       </div>
                     </div>
                   ))}
                 </div>
                 {layer.connectorLabel && i < project.architecture.layers.length - 1 && (
-                  <div className="flex items-center gap-3 mt-3 text-xs text-[var(--text-muted)]">
+                  <div className="flex items-center gap-3 mt-3 text-[var(--text-muted)]">
                     <span className="inline-block w-px h-4 bg-[var(--border-hover)] ml-3" aria-hidden="true" />
-                    <span className="font-mono">{layer.connectorLabel}</span>
+                    <span className="type-meta-mono">{layer.connectorLabel}</span>
                   </div>
                 )}
               </div>
             ))}
           </div>
 
-          <p className="text-xs text-[var(--text-muted)] mt-6 pt-4 border-t border-[var(--border)]">
+          <p className="type-meta text-[var(--text-muted)] mt-6 pt-4 border-t border-[var(--border)]">
             {project.architecture.techBadges.join(", ")}
           </p>
         </div>
@@ -328,10 +328,10 @@ export default async function ProjectPage({
         <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
           {project.architecture.insights.map((insight: ArchitectureInsight) => (
             <div key={insight.title} className="py-4">
-              <h3 className="text-base font-semibold text-[var(--text-primary)] mb-1">
+              <h3 className="type-project-title text-[var(--text-primary)] mb-1">
                 {insight.title}
               </h3>
-              <p className="text-sm text-[var(--text-secondary)]">
+              <p className="type-body text-[var(--text-secondary)]">
                 {insight.description}
               </p>
             </div>
@@ -342,7 +342,7 @@ export default async function ProjectPage({
       {/* Related project */}
       {related.length > 0 && (
         <section className="pt-10 border-t border-[var(--border)]">
-          <h2 className="text-base font-semibold text-[var(--text-primary)] mb-5">
+          <h2 className="type-section text-[var(--text-primary)] mb-5">
             {dict.work.relatedProjects}
           </h2>
           {related.map((rp) => (

@@ -23,21 +23,21 @@ export default function PostRow({ post, tagLabel, showSummary = false, layout = 
       }`}
     >
       <div className={`min-w-0 ${stacked ? "col-span-2" : ""}`}>
-        <span className="block text-base font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
+        <span className="block type-role text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-150">
           {title}
         </span>
         {showSummary && (
-          <p className={`text-sm text-[var(--text-secondary)] mt-1 ${stacked ? "line-clamp-2" : ""}`}>
+          <p className={`type-body text-[var(--text-secondary)] mt-1 ${stacked ? "line-clamp-2" : ""}`}>
             {post.summary}
           </p>
         )}
       </div>
-      <span className="text-xs text-[var(--text-muted)] sm:text-left">
+      <span className="type-meta text-[var(--text-muted)] sm:text-left">
         {tagLabel}
       </span>
       <time
         dateTime={date}
-        className="font-mono text-xs text-[var(--text-muted)] tabular sm:text-right whitespace-nowrap"
+        className="type-meta-mono text-[var(--text-muted)] sm:text-right whitespace-nowrap"
       >
         {date}
       </time>

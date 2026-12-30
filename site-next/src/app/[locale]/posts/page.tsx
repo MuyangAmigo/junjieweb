@@ -35,10 +35,10 @@ export default async function PostsPage({
   return (
     <div className="page-container pt-12 pb-16 sm:pt-16 sm:pb-24">
       <header className="mb-10">
-        <h1 className="text-3xl font-semibold text-[var(--text-primary)] mb-2">
+        <h1 className="type-h1 text-[var(--text-primary)] mb-2.5">
           {dict.posts.title}
         </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="type-body text-[var(--text-secondary)]">
           {dict.posts.subtitle}
         </p>
       </header>
